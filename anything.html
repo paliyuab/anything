@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anything</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18201c;
+      --muted: #647069;
+      --paper: #f7f3ea;
+      --panel: #ffffff;
+      --line: #d8d0c0;
+      --accent: #2f7d6d;
+      --accent-2: #c65f3b;
+      --sky: #7aa7c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(122, 167, 199, 0.25), transparent 28rem),
+        linear-gradient(135deg, #f7f3ea 0%, #eef4f0 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(92vw, 760px);
+      padding: clamp(24px, 5vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 24px 70px rgba(55, 49, 39, 0.14);
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 11ch;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 58ch;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0 16px;
+      background: var(--ink);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(47, 125, 109, 0.28);
+      outline-offset: 2px;
+    }
+
+    .result {
+      min-height: 54px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .mark {
+      display: inline-grid;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--accent), var(--sky), var(--accent-2), var(--accent));
+      color: white;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">?</div>
+    <p class="kicker">A small artifact from a vague instruction</p>
+    <h1>Do anything.</h1>
+    <p>
+      So here is a button that produces one precise, harmless suggestion at a time.
+      It is not a productivity system. It is just a little lever for motion.
+    </p>
+    <div class="actions">
+      <button id="idea">Give me a thing</button>
+      <button class="secondary" id="reset">Reset</button>
+    </div>
+    <div class="result" id="result">Click the button. The page will choose.</div>
+  </main>
+
+  <script>
+    const ideas = [
+      "Move one file out of the way.",
+      "Name the next thing before you build it.",
+      "Delete one stale note.",
+      "Open the smallest problem first.",
+      "Write the sentence you are avoiding.",
+      "Make the rough version, then let taste arrive.",
+      "Check one assumption with evidence.",
+      "Take a breath and make the next click deliberate."
+    ];
+
+    const result = document.querySelector("#result");
+    const idea = document.querySelector("#idea");
+    const reset = document.querySelector("#reset");
+    let last = -1;
+
+    idea.addEventListener("click", () => {
+      let next = Math.floor(Math.random() * ideas.length);
+      if (ideas.length > 1) {
+        while (next === last) {
+          next = Math.floor(Math.random() * ideas.length);
+        }
+      }
+      last = next;
+      result.textContent = ideas[next];
+    });
+
+    reset.addEventListener("click", () => {
+      last = -1;
+      result.textContent = "Click the button. The page will choose.";
+    });
+  </script>
+</body>
+</html>
